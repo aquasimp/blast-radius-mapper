@@ -13,10 +13,6 @@ build/
 
 # pyvis bundled assets (generated at runtime)
 lib/
-*.egg
-dist/
-build/
-*.whl
 
 # Virtual environments
 .venv/
@@ -38,7 +34,6 @@ htmlcov/
 blast_radius.html
 full_graph.html
 *.html
-!README.md
 
 # OS
 .DS_Store
