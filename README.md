@@ -4,7 +4,7 @@ Local CLI for mapping Python function callers, transitive dependents, and option
 
 ![Blast radius graph centered on a selected function](docs/screenshot_focused.png)
 
-## Why it exists
+## Problem this solves
 
 When editing a shared Python helper, grep finds names rather than resolved callers across imports and inheritance. This tool builds an AST-based call graph and traces reverse reachability so you can see which callers and tests are connected to a change before refactoring.
 
