@@ -28,8 +28,6 @@ dependencies = [
     "networkx>=3.1",
     "pyvis>=0.3.2",
     "coverage>=7.0",
-    "tree-sitter>=0.22.0",
-    "tree-sitter-python>=0.23.0",
 ]
 
 [project.optional-dependencies]
@@ -60,8 +58,6 @@ strict = true
 module = [
     "networkx.*",
     "pyvis.*",
-    "tree_sitter.*",
-    "tree_sitter_python.*",
 ]
 ignore_missing_imports = true
 
