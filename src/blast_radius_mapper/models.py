@@ -289,3 +289,4 @@ class AnalysisConfig:
             "test",
         ]
     )
+    max_nodes: int = 1000

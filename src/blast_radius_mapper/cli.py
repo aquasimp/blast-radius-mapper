@@ -271,9 +271,13 @@ def _cmd_graph(args: argparse.Namespace) -> int:
     """Execute the ``graph`` command."""
     from blast_radius_mapper.pipeline import analyze_project
 
+    if args.max_nodes < 1:
+        raise ValueError("--max-nodes must be a positive integer")
+
     config = AnalysisConfig(
         project_root=args.project_root,
         target_function=None,  # No target = full graph
+        max_nodes=args.max_nodes,
         coverage_path=args.coverage_path,
         output_path=args.output_path,
     )

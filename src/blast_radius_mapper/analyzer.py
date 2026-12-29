@@ -109,7 +109,7 @@ def trace_blast_radius(
                 transitive_dependents.append(neighbor)
 
     # Collect unresolved calls originating from the target
-    unresolved: list[str] = []
+    unresolved: list[str] = list(graph.nodes[target_fqn].get("unresolved_calls", []))
     for _, callee, data in graph.edges(target_fqn, data=True):
         if data.get("call_type") == "unresolved":
             unresolved.append(callee)

@@ -46,13 +46,11 @@ ruff format --check
 mypy src/
 ```
 
-## Limitations
+## Interpreting the output
 
-- **Static AST scope:** Dynamic dispatch, monkey-patching, `getattr`, callbacks passed by reference, and runtime registration are missed.
-- **`--max-nodes` ignored on `graph`:** [src/blast_radius_mapper/cli.py](src/blast_radius_mapper/cli.py) defines `--max-nodes` for `blast-radius graph`, but `_cmd_graph()` does not forward it to `AnalysisConfig` or `render_full_graph()`.
-- **Unresolved calls dropped:** `call_graph.py` counts unresolved edges while building the graph, then omits them from the NetworkX graph, so `trace_blast_radius()` always records `unresolved_calls: []` in JSON output.
-- **Uncalibrated confidence heuristic:** The score weights target coverage (`0.30`), average dependent coverage (`0.25`), fan-out (`0.15`), depth (`0.10`), and test reachability (`0.20`). It is a ranking heuristic, not a calibrated defect probability.
-- **Entry points flagged by `--dead-code`:** Zero-in-degree detection skips tests and select dunders, so CLI commands, route handlers, and exported library functions appear as candidates.
-- **Minor label inconsistency:** `scorer.py` still contains an unused `score_label()` helper returning emoji labels, whereas `ImpactResult.risk_label` in `models.py` emits ASCII (`[RISKY]`).
+- The graph is static. Dynamic dispatch, callbacks, `getattr` and runtime registration can hide real edges. The JSON includes unresolved calls from the target separately so they cannot inflate the graph.
+- `--dead-code` lists candidates. Framework entry points and public library functions can be in use even with no internal caller.
+- The confidence score combines coverage, fan-out, depth and reachable tests. Use it to prioritize review. A score of 28% does not mean a 72% chance of a defect.
+- On larger projects run `blast-radius graph PATH --max-nodes 200` to display the highest-degree nodes. [Regression tests](tests/test_graph_options.py) cover the node budget and unresolved calls.
 
 [CLI](src/blast_radius_mapper/cli.py) · [Pipeline](src/blast_radius_mapper/pipeline.py) · [Benchmarks](benchmarks/benchmark_suite.py) · [MIT license](LICENSE)

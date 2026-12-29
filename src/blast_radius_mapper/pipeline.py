@@ -160,7 +160,7 @@ def analyze_project(config: AnalysisConfig) -> ImpactResult:
         render_blast_radius_graph(graph, impact, coverage_map, config.output_path)
     else:
         logger.info("Phase 12: Rendering full project graph...")
-        render_full_graph(graph, coverage_map, config.output_path)
+        render_full_graph(graph, coverage_map, config.output_path, max_nodes=config.max_nodes)
 
     # ── Phase 13: JSON output ────────────────────────────────────────
     if config.json_output_path:

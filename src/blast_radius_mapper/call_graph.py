@@ -421,10 +421,14 @@ def _build_nx_graph(
 
     # Add resolved edges
     for edge in edges:
+        caller_str = edge.caller.full
         if edge.call_type == CallType.UNRESOLVED:
+            # Preserve diagnostics without adding invented functions to the call graph.
+            if graph.has_node(caller_str):
+                calls = graph.nodes[caller_str].setdefault("unresolved_calls", [])
+                calls.append(edge.callee.qualname.removeprefix("UNRESOLVED:"))
             continue
 
-        caller_str = edge.caller.full
         callee_str = edge.callee.full
 
         if graph.has_node(caller_str) and graph.has_node(callee_str):
