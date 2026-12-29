@@ -18,7 +18,7 @@ from blast_radius_mapper.models import ImpactResult
 
 logger = get_logger("renderer")
 
-# ── Color palette ────────────────────────────────────────────────────────────
+# Color palette
 
 COLOR_TARGET = "#e94560"  # Bright red — the function being changed
 COLOR_DIRECT_CALLER = "#ff8c42"  # Orange — direct callers
@@ -238,7 +238,7 @@ def render_full_graph(
     return output_path
 
 
-# ── Internal helpers ─────────────────────────────────────────────────────────
+# Internal helpers
 
 
 def _node_style(

@@ -16,7 +16,7 @@ from blast_radius_mapper.models import ImpactResult
 
 logger = get_logger("scorer")
 
-# ── Weight constants (tunable) ───────────────────────────────────────────────
+# Weight constants (tunable)
 
 W_TARGET_COVERAGE = 0.30
 """Weight for the target function's own line coverage."""

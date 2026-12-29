@@ -20,7 +20,7 @@ from blast_radius_mapper.utils import collect_attribute_chain
 logger = get_logger("call_graph")
 
 
-# ── Public API ───────────────────────────────────────────────────────────────
+# Public API
 
 
 def build_call_graph(
@@ -82,7 +82,7 @@ def build_call_graph(
     return graph, all_edges
 
 
-# ── Function node iteration ─────────────────────────────────────────────────
+# Function node iteration
 
 
 def _iter_function_nodes(
@@ -120,7 +120,7 @@ def _walk_for_functions(
             scope_stack.pop()
 
 
-# ── Call extraction from a single function ───────────────────────────────────
+# Call extraction from a single function
 
 
 def _extract_calls_from_function(
@@ -175,7 +175,7 @@ def _extract_calls_from_function(
     return edges
 
 
-# ── Call resolution ──────────────────────────────────────────────────────────
+# Call resolution
 
 
 def _resolve_call(
@@ -291,7 +291,7 @@ def _resolve_attribute_call(
     root = chain[0]
     method_name = chain[-1]
 
-    # ── self.method() ────────────────────────────────────────────────
+    # self.method()
     if root == "self" and len(chain) == 2 and caller_info and caller_info.class_fqn:
         resolved = symbol_table.resolve_method_via_mro(caller_info.class_fqn.full, method_name)
         if resolved:
@@ -300,7 +300,7 @@ def _resolve_attribute_call(
                 return func_info.fqn, CallType.SELF_METHOD
         return None, CallType.UNRESOLVED
 
-    # ── cls.method() ─────────────────────────────────────────────────
+    # cls.method()
     if root == "cls" and len(chain) == 2 and caller_info and caller_info.class_fqn:
         resolved = symbol_table.resolve_method_via_mro(caller_info.class_fqn.full, method_name)
         if resolved:
@@ -309,11 +309,11 @@ def _resolve_attribute_call(
                 return func_info.fqn, CallType.CLS_METHOD
         return None, CallType.UNRESOLVED
 
-    # ── super().method() ─────────────────────────────────────────────
+    # super().method()
     if root == "super" and len(chain) == 2:
         return _resolve_super_call(method_name, caller_info, symbol_table)
 
-    # ── Imported module.function() or module.Class.method() ──────────
+    # Imported module.function() or module.Class.method()
     if root in import_aliases:
         resolved_root = import_aliases[root]
         remaining = chain[1:]
@@ -348,7 +348,7 @@ def _resolve_attribute_call(
                     if func_info:
                         return func_info.fqn, CallType.CONSTRUCTOR
 
-    # ── Same-module Class.method() ───────────────────────────────────
+    # Same-module Class.method()
     if len(chain) == 2:
         class_fqn = f"{module_path}.{root}"
         if symbol_table.has_class(class_fqn):
@@ -392,7 +392,7 @@ def _resolve_super_call(
     return None, CallType.UNRESOLVED
 
 
-# ── NetworkX graph construction ──────────────────────────────────────────────
+# NetworkX graph construction
 
 
 def _build_nx_graph(
@@ -453,7 +453,7 @@ def _build_nx_graph(
     return graph
 
 
-# ── Helpers ──────────────────────────────────────────────────────────────────
+# Helpers
 
 
 def _call_label(node: ast.Call) -> str:

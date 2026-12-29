@@ -18,7 +18,7 @@ from blast_radius_mapper.symbol_table import SymbolTable
 logger = get_logger("resolver")
 
 
-# ── Public API ───────────────────────────────────────────────────────────────
+# Public API
 
 
 def resolve_imports(
@@ -120,7 +120,7 @@ def resolve_class_bases(
     )
 
 
-# ── Internal: Import base resolution ────────────────────────────────────────
+# Internal: Import base resolution
 
 
 def _resolve_import_base(
@@ -187,7 +187,7 @@ def _resolve_relative_import(
     return ".".join(base_parts) if base_parts else None
 
 
-# ── Internal: Star import expansion ──────────────────────────────────────────
+# Internal: Star import expansion
 
 
 def _resolve_star_import(module_dotpath: str, project_root: Path) -> list[str]:
@@ -254,7 +254,7 @@ def _extract_dunder_all(tree: ast.Module) -> list[str] | None:
     return None
 
 
-# ── Internal: Base class resolution ──────────────────────────────────────────
+# Internal: Base class resolution
 
 
 def _resolve_base_class(
@@ -318,7 +318,7 @@ def _resolve_base_class(
     return None
 
 
-# ── Internal: Module → filepath ──────────────────────────────────────────────
+# Internal: Module → filepath
 
 
 def _module_to_filepath(module_dotpath: str, project_root: Path) -> Path | None:

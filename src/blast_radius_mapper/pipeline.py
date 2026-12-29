@@ -59,11 +59,11 @@ def analyze_project(config: AnalysisConfig) -> ImpactResult:
     """
     root = config.project_root.resolve()
 
-    # ── Phase 1: Discovery ───────────────────────────────────────────
+    # Phase 1: Discovery
     logger.info("Phase 1: Discovering Python files...")
     py_files = discover_python_files(config)
 
-    # ── Phase 2: Parse all files ─────────────────────────────────────
+    # Phase 2: Parse all files
     logger.info("Phase 2: Parsing %d files...", len(py_files))
     all_asts: dict[str, ast.Module] = {}
     parse_failures: list[str] = []
@@ -80,7 +80,7 @@ def analyze_project(config: AnalysisConfig) -> ImpactResult:
     if parse_failures:
         logger.warning("%d files failed to parse", len(parse_failures))
 
-    # ── Phase 3: Extract definitions ─────────────────────────────────
+    # Phase 3: Extract definitions
     logger.info("Phase 3: Extracting definitions...")
     symbol_table = SymbolTable()
 
@@ -104,22 +104,22 @@ def analyze_project(config: AnalysisConfig) -> ImpactResult:
 
     logger.info("Phase 3 complete: %s", symbol_table.summary())
 
-    # ── Phase 4: Resolve imports ─────────────────────────────────────
+    # Phase 4: Resolve imports
     logger.info("Phase 4: Resolving imports...")
     for module_path, tree in all_asts.items():
         aliases = resolve_imports(tree, module_path, root)
         symbol_table.register_imports(module_path, aliases)
 
-    # ── Phase 5: Resolve class bases + compute MRO ───────────────────
+    # Phase 5: Resolve class bases + compute MRO
     logger.info("Phase 5: Resolving class hierarchy (C3 MRO)...")
     resolve_class_bases(symbol_table, root)
     symbol_table.compute_all_mros()
 
-    # ── Phase 6: Build call graph ────────────────────────────────────
+    # Phase 6: Build call graph
     logger.info("Phase 6: Building call graph...")
     graph, all_edges = build_call_graph(symbol_table, all_asts)
 
-    # ── Phase 7: Trace blast radius ──────────────────────────────────
+    # Phase 7: Trace blast radius
     if config.target_function:
         logger.info("Phase 7: Tracing blast radius for '%s'...", config.target_function)
         impact = trace_blast_radius(graph, config.target_function, config.max_depth)
@@ -127,7 +127,7 @@ def analyze_project(config: AnalysisConfig) -> ImpactResult:
         # No target — create a summary impact for the whole project
         impact = ImpactResult(target="<project>")
 
-    # ── Phase 8: Coverage integration ────────────────────────────────
+    # Phase 8: Coverage integration
     coverage_map: dict[str, float] = {}
     if config.coverage_path:
         logger.info("Phase 8: Integrating coverage data...")
@@ -139,22 +139,22 @@ def analyze_project(config: AnalysisConfig) -> ImpactResult:
             logger.warning("Coverage integration failed: %s", e)
             impact.warnings.append(f"Coverage data unavailable: {e}")
 
-    # ── Phase 9: Find covering tests ─────────────────────────────────
+    # Phase 9: Find covering tests
     if config.target_function:
         logger.info("Phase 9: Finding covering tests...")
         impact.test_functions = find_covering_tests(config.target_function, graph)
 
-    # ── Phase 10: Confidence scoring ─────────────────────────────────
+    # Phase 10: Confidence scoring
     if config.target_function:
         logger.info("Phase 10: Computing confidence score...")
         impact.confidence_score = compute_confidence(impact, coverage_map, graph)
 
-    # ── Phase 11: Dead code detection ────────────────────────────────
+    # Phase 11: Dead code detection
     if config.include_dead_code:
         logger.info("Phase 11: Detecting dead code...")
         impact.dead_code = detect_dead_code(graph)
 
-    # ── Phase 12: Render graph ───────────────────────────────────────
+    # Phase 12: Render graph
     if config.target_function:
         logger.info("Phase 12: Rendering interactive graph...")
         render_blast_radius_graph(graph, impact, coverage_map, config.output_path)
@@ -162,7 +162,7 @@ def analyze_project(config: AnalysisConfig) -> ImpactResult:
         logger.info("Phase 12: Rendering full project graph...")
         render_full_graph(graph, coverage_map, config.output_path, max_nodes=config.max_nodes)
 
-    # ── Phase 13: JSON output ────────────────────────────────────────
+    # Phase 13: JSON output
     if config.json_output_path:
         logger.info("Phase 13: Writing JSON output...")
         _write_json_output(config, impact, coverage_map, graph)
@@ -219,7 +219,7 @@ def list_functions(config: AnalysisConfig) -> list[dict[str, Any]]:
     return sorted(results, key=lambda r: r["fqn"])
 
 
-# ── Internal helpers ─────────────────────────────────────────────────────────
+# Internal helpers
 
 
 def _module_to_file(module_path: str, project_root: Path) -> Path | None:

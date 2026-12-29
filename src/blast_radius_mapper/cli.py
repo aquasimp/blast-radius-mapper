@@ -59,7 +59,7 @@ def _build_parser() -> argparse.ArgumentParser:
 
     subparsers = parser.add_subparsers(dest="command", help="Available commands")
 
-    # ── analyze ──────────────────────────────────────────────────────
+    # analyze
     analyze_parser = subparsers.add_parser(
         "analyze",
         help="Analyze blast radius for a specific function",
@@ -117,7 +117,7 @@ def _build_parser() -> argparse.ArgumentParser:
         help="Enable verbose/debug logging",
     )
 
-    # ── list ─────────────────────────────────────────────────────────
+    # list
     list_parser = subparsers.add_parser(
         "list",
         help="List all functions in the project",
@@ -139,7 +139,7 @@ def _build_parser() -> argparse.ArgumentParser:
         action="store_true",
     )
 
-    # ── graph ────────────────────────────────────────────────────────
+    # graph
     graph_parser = subparsers.add_parser(
         "graph",
         help="Generate full project call graph visualization",
@@ -179,7 +179,7 @@ def _build_parser() -> argparse.ArgumentParser:
     return parser
 
 
-# ── Command implementations ─────────────────────────────────────────────────
+# Command implementations
 
 
 def _cmd_analyze(args: argparse.Namespace) -> int:
@@ -290,7 +290,7 @@ def _cmd_graph(args: argparse.Namespace) -> int:
     return 0
 
 
-# ── Formatting helpers ───────────────────────────────────────────────────────
+# Formatting helpers
 
 
 def _coverage_bar(coverage: float, width: int = 10) -> str:

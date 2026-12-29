@@ -11,7 +11,7 @@ from dataclasses import dataclass, field
 from enum import Enum
 from pathlib import Path
 
-# ── FQN ──────────────────────────────────────────────────────────────────────
+# FQN
 
 
 @dataclass(frozen=True)
@@ -57,7 +57,7 @@ class FQN:
         return f"FQN({self.full!r})"
 
 
-# ── Call types ───────────────────────────────────────────────────────────────
+# Call types
 
 
 class CallType(str, Enum):
@@ -101,7 +101,7 @@ EDGE_CONFIDENCE: dict[CallType, float] = {
 }
 
 
-# ── FunctionInfo ─────────────────────────────────────────────────────────────
+# FunctionInfo
 
 
 @dataclass
@@ -146,7 +146,7 @@ class FunctionInfo:
         return self.fqn.full
 
 
-# ── ClassInfo ────────────────────────────────────────────────────────────────
+# ClassInfo
 
 
 @dataclass
@@ -172,7 +172,7 @@ class ClassInfo:
     """FQNs of all methods defined directly in this class."""
 
 
-# ── CallEdge ─────────────────────────────────────────────────────────────────
+# CallEdge
 
 
 @dataclass
@@ -194,7 +194,7 @@ class CallEdge:
             self.confidence = EDGE_CONFIDENCE.get(self.call_type, 0.0)
 
 
-# ── ImpactResult ─────────────────────────────────────────────────────────────
+# ImpactResult
 
 
 @dataclass
@@ -247,7 +247,7 @@ class ImpactResult:
         return len(self.transitive_dependents)
 
 
-# ── AnalysisConfig ───────────────────────────────────────────────────────────
+# AnalysisConfig
 
 
 @dataclass

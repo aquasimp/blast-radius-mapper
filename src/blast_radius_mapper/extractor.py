@@ -17,7 +17,7 @@ from blast_radius_mapper.utils import decorator_name, is_test_file, is_test_func
 logger = get_logger("extractor")
 
 
-# ── Public API ───────────────────────────────────────────────────────────────
+# Public API
 
 
 def extract_definitions(
@@ -65,7 +65,7 @@ def extract_definitions(
     return functions, classes
 
 
-# ── Internal walker ──────────────────────────────────────────────────────────
+# Internal walker
 
 
 def _walk_scope(
@@ -85,7 +85,7 @@ def _walk_scope(
     prefix is ``"MyClass.InnerClass"``.
     """
     for child in ast.iter_child_nodes(node):
-        # ── Class definition ────────────────────────────────────────────
+        # Class definition
         if isinstance(child, ast.ClassDef):
             class_qualname = ".".join(scope_stack + [child.name])
             class_fqn = FQN(module=module_path, qualname=class_qualname)
@@ -114,7 +114,7 @@ def _walk_scope(
             )
             scope_stack.pop()
 
-        # ── Function / method definition ────────────────────────────────
+        # Function / method definition
         elif isinstance(child, (ast.FunctionDef, ast.AsyncFunctionDef)):
             qualname = ".".join(scope_stack + [child.name])
             fqn = FQN(module=module_path, qualname=qualname)
@@ -166,7 +166,7 @@ def _walk_scope(
             scope_stack.pop()
 
 
-# ── Helpers ──────────────────────────────────────────────────────────────────
+# Helpers
 
 
 def _extract_base_names(class_node: ast.ClassDef) -> list[str]:

@@ -41,7 +41,7 @@ class SymbolTable:
         # Import alias resolution: module_path → {local_name → resolved_fqn_prefix}
         self._import_aliases: dict[str, dict[str, str]] = {}
 
-    # ── Registration ─────────────────────────────────────────────────────
+    # Registration
 
     def register_function(self, func: FunctionInfo) -> None:
         """Register a function/method in the symbol table."""
@@ -68,7 +68,7 @@ class SymbolTable:
         """Store resolved import aliases for a module."""
         self._import_aliases[module_path] = aliases
 
-    # ── Function lookups ─────────────────────────────────────────────────
+    # Function lookups
 
     def has_function(self, fqn_str: str) -> bool:
         return fqn_str in self._functions
@@ -92,7 +92,7 @@ class SymbolTable:
     def function_count(self) -> int:
         return len(self._functions)
 
-    # ── Class lookups ────────────────────────────────────────────────────
+    # Class lookups
 
     def has_class(self, fqn_str: str) -> bool:
         return fqn_str in self._classes
@@ -113,7 +113,7 @@ class SymbolTable:
     def class_count(self) -> int:
         return len(self._classes)
 
-    # ── Dotpath resolution ───────────────────────────────────────────────
+    # Dotpath resolution
 
     def find_by_dotpath(self, dotpath: str) -> str | None:
         """
@@ -164,12 +164,12 @@ class SymbolTable:
 
         return None
 
-    # ── Import alias access ──────────────────────────────────────────────
+    # Import alias access
 
     def get_imports(self, module_path: str) -> dict[str, str]:
         return self._import_aliases.get(module_path, {})
 
-    # ── C3 MRO computation ───────────────────────────────────────────────
+    # C3 MRO computation
 
     def compute_all_mros(self) -> None:
         """
@@ -271,7 +271,7 @@ class SymbolTable:
 
         return result
 
-    # ── Method resolution via MRO ────────────────────────────────────────
+    # Method resolution via MRO
 
     def resolve_method_via_mro(self, class_fqn_str: str, method_name: str) -> str | None:
         """
@@ -293,7 +293,7 @@ class SymbolTable:
 
         return None
 
-    # ── Diagnostics ──────────────────────────────────────────────────────
+    # Diagnostics
 
     def summary(self) -> str:
         """Human-readable summary for CLI output."""
